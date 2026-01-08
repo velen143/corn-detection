@@ -1,0 +1,213 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <title>The Corn Diseases Detection</title>
+  </head>
+  <body>
+    <nav
+      class="fixed w-full bg-white text-black px-10 py-4 flex justify-between z-50"
+    >
+      <span class="font-bold text-xl">CornDetect</span>
+      <div class="space-x-6">
+        <a href="#home">Beranda</a>
+        <a href="#why">Mengapa</a>
+        <a href="#how">Penggunaan</a>
+        <a href="#diseases">Penyakit</a>
+      </div>
+    </nav>
+
+    <section
+      id="home"
+      class="h-screen bg-cover bg-center flex items-center justify-center text-center"
+      style="background-image: url('{{ url_for('static', filename='images/top-view-fresh-corn-composition-with-copy-space.jpg') }}');"
+    >
+      <div class="p-10 rounded -mt-20">
+        <h1 class="text-white text-5xl font-bold mb-8">
+          The Corn Diseases Detection
+        </h1>
+
+        <p class="text-white text-xl mb-10">
+          Membantumu melakukan deteksi penyakit tanaman jagung dengan mudah dan
+          informatif
+        </p>
+
+        <a
+          href="/detect"
+          class="inline-block bg-yellow-500 px-8 py-4 rounded-xl text-xl font-bold hover:bg-white hover:text-yellow-500 transition"
+        >
+          Mulai Sekarang
+        </a>
+      </div>
+    </section>
+
+    <section id="why" class="py-20 px-10 text-center">
+      <h2 class="text-4xl font-bold mb-10">Mengapa Menggunakkan Kami?</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 shadow rounded">
+          <img
+            src="{{ url_for('static', filename='images/accurate.png') }}"
+            class="w-16 h-16 mx-auto mb-4"
+            alt="Accurate"
+          />
+          <h3 class="font-bold text-xl mb-2">Deteksi Akurat</h3>
+          <p>
+            Sistem berbasis AI untuk deteksi penyakit tanaman jagung secara
+            akurat
+          </p>
+        </div>
+        <div class="p-6 shadow rounded">
+          <img
+            src="{{ url_for('static', filename='images/easy.png') }}"
+            class="w-16 h-16 mx-auto mb-4"
+            alt="Accurate"
+          />
+          <h3 class="font-bold text-xl mb-2">Mudah Digunakan</h3>
+          <p>Tinggal upload gambar lalu akan mendapat hasil secara langsung</p>
+        </div>
+        <div class="p-6 shadow rounded">
+          <img
+            src="{{ url_for('static', filename='images/informaiton.png') }}"
+            class="w-16 h-16 mx-auto mb-4"
+            alt="Accurate"
+          />
+          <h3 class="font-bold text-xl mb-2">Informasi yang membantu</h3>
+          <p>
+            Memberikan informasi yang menjelaskan dan memberikan tips untuk
+            mengatasinya
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="bg-gray-100 py-20 px-10">
+      <h2 class="text-4xl font-bold text-center mb-12">Cara Penggunaan</h2>
+
+      <div
+        class="flex flex-col md:flex-row items-center justify-between gap-10 max-w-6xl mx-auto"
+      >
+        <!-- KIRI: Langkah Penggunaan -->
+        <div class="md:w-1/2">
+          <ol class="space-y-6 text-lg">
+            <li class="flex items-start gap-4">
+              <span
+                class="bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full"
+                >1</span
+              >
+              <p>
+                Buka website The Corn Disease Detection dan tekan mulai sekarang
+              </p>
+            </li>
+            <li class="flex items-start gap-4">
+              <span
+                class="bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full"
+                >2</span
+              >
+              <p>Unggah gambar daun jagung</p>
+            </li>
+            <li class="flex items-start gap-4">
+              <span
+                class="bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full"
+                >3</span
+              >
+              <p>Tekan tombol deteksi</p>
+            </li>
+            <li class="flex items-start gap-4">
+              <span
+                class="bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full"
+                >4</span
+              >
+              <p>lihat hasil dan cara mengatasinya</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- KANAN: VIDEO -->
+        <div class="md:w-1/2">
+          <div class="aspect-video rounded-lg overflow-hidden shadow-lg">
+            <video autoplay loop muted playsinline class="w-full h-full">
+              <source
+                src="{{ url_for('static', filename='images/farmer-app-screen-1.mp3') }}"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diseases" class="py-20 px-10">
+      <h2 class="text-4xl font-bold text-center mb-10">Penyakit Jagung</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Leaf Blight -->
+        <div class="border p-6 rounded text-center">
+          <img
+            src="{{ url_for('static', filename='images/hawar.jpg') }}"
+            class="w-80 h-80 object-cover rounded mb-4 mx-auto"
+          />
+
+          <h3 class="font-bold text-xl mb-2">Hawar Daun</h3>
+          <p class="mb-4">
+            Penyakit jamur yang menyebabkan bercak coklat pada daun.
+          </p>
+
+          <a
+            href="/disease/leaf-blight"
+            class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          >
+            Lebih Banyak
+          </a>
+        </div>
+
+        <!-- Common Rust -->
+        <div class="border p-6 rounded text-center">
+          <img
+            src="{{ url_for('static', filename='images/karat.jpg') }}"
+            class="w-80 h-80 object-cover rounded mb-4 mx-auto"
+          />
+
+          <h3 class="font-bold text-xl mb-2">Karat Daun</h3>
+          <p class="mb-4">
+            Ditandai dengan bintik oranye kecoklatan pada daun.
+          </p>
+
+          <a
+            href="/disease/common-rust"
+            class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          >
+            Lebih Banyak
+          </a>
+        </div>
+
+        <!-- Gray Leaf Spot -->
+        <div class="border p-6 rounded text-center">
+          <img
+            src="{{ url_for('static', filename='images/bercak.jpg') }}"
+            class="w-80 h-80 object-cover rounded mb-4 mx-auto"
+          />
+
+          <h3 class="font-bold text-xl mb-2">Bercak Daun</h3>
+          <p class="mb-4">Menyebabkan bercak memanjang pada daun.</p>
+
+          <a
+            href="/disease/gray-leaf-spot"
+            class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          >
+            Lebih Banyak
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-gray-900 text-white text-center py-6">
+      <p>&copy; 2025 Corn Disease Detection</p>
+    </footer>
+  </body>
+</html>

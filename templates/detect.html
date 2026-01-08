@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Detection</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body class="bg-gray-100 min-h-screen flex flex-col">
+    <nav
+      class="w-full bg-green-700 text-white px-6 py-4 shadow flex items-center"
+    >
+      <a href="/" class="font-bold text-lg hover:underline">
+        ← Kembali ke Halaman Utama
+      </a>
+    </nav>
+
+    <main class="flex-grow">
+      <div class="max-w-xl mx-auto mt-20 p-6 rounded shadow">
+        <h1 class="text-2xl font-bold mb-4 text-center">
+          Deteksi Penyakit Jagung
+        </h1>
+
+        <form method="POST" enctype="multipart/form-data">
+          <input
+            type="file"
+            name="image"
+            required
+            class="w-full border p-3 rounded mb-4"
+          />
+
+          <button class="w-full bg-green-600 text-white py-3 rounded font-bold">
+            Deteksi
+          </button>
+        </form>
+
+        <div class="mt-6">
+          {% if result_image %}
+          <img
+            src="{{ url_for('static', filename=result_image) }}"
+            class="w-full rounded mb-4"
+          />
+          {% endif %}
+
+          <p><b>Penyakit:</b> {{ label }}</p>
+          <p><b>Akurasi rata-rata:</b> {{ confidence }}%</p>
+          <p class="mt-2 font-bold">Cara Mengatasi:</p>
+          <ol class="list-decimal ml-6">
+            {% for step in solusi %}
+            <li>{{ step }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+    </main>
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white text-center py-6 mt-10">
+      <p>&copy; 2025 Corn Disease Detection</p>
+    </footer>
+  </body>
+</html>

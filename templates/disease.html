@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ nama }}</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body class="bg-gray-100 min-h-screen flex flex-col">
+    <!-- NAVBAR ATAS -->
+    <nav class="w-full bg-green-700 text-white px-6 py-4 shadow">
+      <a href="/" class="font-bold text-lg">← Kembali ke Beranda</a>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow">
+      <div class="max-w-6xl mx-auto mt-10 px-6">
+        <!-- BAGIAN ATAS (GAMBAR + DESKRIPSI) -->
+        <div class="bg-white rounded-xl shadow p-8 grid md:grid-cols-2 gap-8">
+          <!-- GAMBAR -->
+          <img
+            src="{{ url_for('static', filename=data.gambar) }}"
+            alt="{{ nama }}"
+            class="rounded-lg shadow w-full h-96 object-cover"
+          />
+
+          <!-- PENJELASAN -->
+          <div>
+            <h1 class="text-3xl font-bold mb-4">{{ nama }}</h1>
+
+            <p class="text-gray-700 leading-relaxed text-justify">
+              {{ data.deskripsi }}
+            </p>
+          </div>
+        </div>
+
+        <!-- BAGIAN BAWAH -->
+        <div class="grid md:grid-cols-2 gap-8 mt-10">
+          <!-- CIRI-CIRI -->
+          <div class="bg-white rounded-xl shadow p-6">
+            <h2 class="text-xl font-bold mb-4 text-green-700">
+              Ciri-ciri Penyakit
+            </h2>
+
+            <ul class="list-disc ml-6 space-y-2 text-gray-700">
+              {% for item in data.ciri %}
+              <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <!-- CARA MENGATASI -->
+          <div class="bg-white rounded-xl shadow p-6">
+            <h2 class="text-xl font-bold mb-4 text-blue-700">Cara Mengatasi</h2>
+
+            <ol class="list-decimal ml-6 space-y-2 text-gray-700">
+              {% for item in data.solusi %}
+              <li>{{ item }}</li>
+              {% endfor %}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white text-center py-6 mt-10">
+      <p>&copy; 2025 Corn Disease Detection</p>
+    </footer>
+  </body>
+</html>
